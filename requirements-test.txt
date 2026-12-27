@@ -4,3 +4,8 @@ pytest-homeassistant-custom-component==0.13.373
 # which imports turbojpeg; a real Home Assistant install installs the
 # camera integration's requirements itself, the test harness does not.
 PyTurboJPEG
+# Home Assistant 2026.10.2 (what the harness above installs) pins this in
+# its package_constraints.txt, which pip does not read. habluetooth 10
+# removed a name the harness patches, and every test then errors. Move it
+# together with the harness.
+habluetooth==7.1.2
